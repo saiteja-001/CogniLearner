@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognizant Digital Nurture 5.0 Preparation Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #60a5fa;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                CogniLearner
+            </div>
+            <div class="logo-sub">Prep Center 5.0</div>
+            
+            <!-- Progress Widget -->
+            <div class="progress-widget">
+                <div class="progress-header">
+                    <span style="color: var(--text-secondary); font-weight: 500;">Your Readiness</span>
+                    <span id="progress-pct-text" style="color: var(--accent-teal); font-weight: 700;">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-el" class="progress-bar"></div>
+                </div>
+                <div id="progress-widget-count" style="font-size: 11px; margin-top: 8px; color: var(--text-secondary); text-align: right;">0/14 Completed</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-label">Study Modules</div>
+            <div id="sidebar-modules">
+                <!-- Dynamically populated from JS -->
+            </div>
+        </nav>
+
+        <!-- Sidebar Tab Navigation -->
+        <div class="sidebar-tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="10" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
+                Dashboard
+            </button>
+            <button class="tab-btn" onclick="switchTab('flashcards')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="m12 3-10 5 10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                Flashcards
+            </button>
+            <button class="tab-btn" onclick="switchTab('quiz')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+                Practice Quiz
+            </button>
+            <button class="tab-btn" onclick="switchTab('cheatsheet')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                Quick Reference
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-wrapper">
+        <main class="main-content">
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="welcome-card">
+                    <h1>Digital Nurture 5.0 Study Center</h1>
+                    <p>Welcome to your personal preparation companion. This portal summarizes all 14 training modules at a surface level. Get core concepts, copy reference commands, flip terminology flashcards, and run mock assessments to prepare efficiently without getting lost in deep code.</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Completed Modules</div>
+                        <div id="metric-modules-read" class="metric-value">0/14</div>
+                        <div class="metric-footer">Tick checkboxes in the sidebar to save progress</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Quiz High Score</div>
+                        <div id="metric-quiz-score" class="metric-value">0/15</div>
+                        <div class="metric-footer">Simulates random 15-question set</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Flashcard Mastery</div>
+                        <div id="metric-cards-reviewed" class="metric-value">0/30</div>
+                        <div class="metric-footer">Cards marked as "I know this"</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Overall Readiness</div>
+                        <div id="db-progress-pct" class="metric-value">0%</div>
+                        <div class="progress-bar-container" style="margin-top: 10px; height: 4px;">
+                            <div id="db-progress-bar" class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="priority-legend">
+                    <div class="legend-title">Assessment Priority Guide</div>
+                    <div class="legend-list">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--gold);"></div>
+                            <div class="legend-desc">⭐⭐⭐⭐⭐ Core Topics (Spring, JPA, Testing)</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #a855f7;"></div>
+                            <div class="legend-desc">⭐⭐⭐⭐ Important Topics (OOD, PL/SQL, Git, Angular)</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3b82f6;"></div>
+                            <div class="legend-desc">⭐⭐⭐ Basics (DSA, Docker, Cloud, Agile)</div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--text-secondary);"></div>
+                            <div class="legend-desc">⭐⭐ Diagnostic/Tools (Debugging)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: STUDY VIEW -->
+            <section id="study-section" class="content-section">
+                <div class="module-header-container">
+                    <div class="module-title-wrapper">
+                        <h2 id="study-title">Module Title</h2>
+                        <div class="module-meta-tags">
+                            <span class="meta-tag meta-priority">Surface Level Study Guide</span>
+                            <span id="study-tagline" style="color: var(--text-secondary); font-size: 13.5px;"></span>
+                        </div>
+                    </div>
+                    <div class="module-complete-action">
+                        <button id="btn-complete-module" class="btn-complete">Mark Completed</button>
+                    </div>
+                </div>
+
+                <div id="study-topics-container">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </section>
+
+            <!-- TAB 3: FLASHCARDS -->
+            <section id="flashcards-section" class="content-section">
+                <div class="welcome-card" style="padding: 24px; margin-bottom: 20px;">
+                    <h2 style="font-family: 'Outfit', sans-serif; margin-bottom: 8px;">Interactive Flashcards</h2>
+                    <p style="font-size: 13.5px; color: var(--text-secondary);">Use these 30 flashcards to self-test core concepts, terms, and commands across all 14 modules. Click on the card to flip it and view the explanation.</p>
+                </div>
+
+                <div class="flashcards-container">
+                    <div id="flashcard-box" class="flashcard-3d" onclick="flipFlashcard()">
+                        <div class="flashcard-inner">
+                            <div class="card-front">
+                                <span class="flashcard-tag">Tag</span>
+                                <h3>Question loading...</h3>
+                                <div style="margin-top: 30px; font-size: 11px; color: var(--text-secondary); letter-spacing:1px; text-transform: uppercase;">Click to Flip</div>
+                            </div>
+                            <div class="card-back">
+                                <span class="flashcard-tag">Answer</span>
+                                <p>Answer loading...</p>
+                                <div style="margin-top: 30px; font-size: 11px; color: var(--text-secondary); letter-spacing:1px; text-transform: uppercase;">Click to Flip Back</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <input type="checkbox" id="flashcard-known" onchange="toggleFlashcardGotIt()" style="cursor: pointer; width: 16px; height: 16px;">
+                        <label for="flashcard-known" style="font-size: 13.5px; color: var(--text-primary); cursor: pointer; user-select: none;">I know this concept</label>
+                    </div>
+
+                    <div class="flashcard-actions">
+                        <button class="btn-flashcard" onclick="prevFlashcard()">Previous</button>
+                        <span id="flashcard-progress-text" class="flashcards-progress" style="align-self: center;">1 of 30</span>
+                        <button class="btn-flashcard primary" onclick="nextFlashcard()">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: QUIZ -->
+            <section id="quiz-section" class="content-section">
+                <!-- WELCOME STATE -->
+                <div id="quiz-welcome" class="quiz-welcome-panel">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); margin-bottom: 16px;"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
+                    <h3>Mock Assessment</h3>
+                    <p>Start a randomized practice test containing 15 questions representing all 14 modules. You will get instant answers with detailed structural explanations.</p>
+                    <button class="btn-flashcard primary" onclick="startQuiz()" style="font-size: 15px; padding: 12px 30px;">Start Test</button>
+                </div>
+
+                <!-- PLAYING STATE -->
+                <div id="quiz-play" class="quiz-container" style="display: none;">
+                    <div class="quiz-header">
+                        <span id="quiz-progress">Question 1 of 15</span>
+                        <span id="quiz-score-live" style="color: var(--accent-teal); font-weight: 700;">Score: 0</span>
+                    </div>
+                    <div id="quiz-question-text" class="quiz-question">Question Loading...</div>
+                    <div id="quiz-choices-container" class="quiz-choices">
+                        <!-- Choices are loaded dynamically -->
+                    </div>
+                    <div id="quiz-explanation-box" class="quiz-explanation">
+                        <!-- Explanation shows after selecting -->
+                    </div>
+                    <div class="quiz-footer">
+                        <button id="quiz-next-btn" class="btn-flashcard primary" onclick="nextQuizQuestion()" style="display: none;">Next Question</button>
+                    </div>
+                </div>
+
+                <!-- RESULTS STATE -->
+                <div id="quiz-result-panel" class="quiz-welcome-panel" style="display: none;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-teal); margin-bottom: 16px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <h3>Test Completed!</h3>
+                    <div style="font-size: 15px; color: var(--text-secondary); margin-bottom: 8px;">Your Score:</div>
+                    <div id="result-score-text" style="font-family: 'Outfit', sans-serif; font-size: 48px; font-weight: 800; color: white; margin-bottom: 16px;">0/15</div>
+                    <p id="result-feedback" style="margin-bottom: 24px;">Feedback Loading...</p>
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button class="btn-flashcard" onclick="resetQuiz()">Back to Start</button>
+                        <button class="btn-flashcard primary" onclick="startQuiz()">Retry Test</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CHEAT SHEET -->
+            <section id="cheatsheet-section" class="content-section">
+                <div class="welcome-card" style="padding: 24px; margin-bottom: 24px;">
+                    <h2 style="font-family: 'Outfit', sans-serif; margin-bottom: 8px;">Quick Reference Table</h2>
+                    <p style="font-size: 13.5px; color: var(--text-secondary);">Quick lookup for annotations, Git/Docker commands, and REST codes. Use the search input below to filter instantly.</p>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="csSearch" class="search-input" placeholder="Search annotations, commands, status codes, or categories...">
+                </div>
+
+                <div class="cheatsheet-grid">
+                    <div class="cheatsheet-card">
+                        <h3>Annotations, Commands, and Status Reference</h3>
+                        <table class="cheatsheet-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 180px;">Category</th>
+                                    <th style="width: 250px;">Syntax / Term</th>
+                                    <th>Surface Level Definition / Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cheatsheet-table-body">
+                                <!-- Loaded dynamically via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
